@@ -1,6 +1,7 @@
 package org.chenile.service.registry.configuration;
 
 import org.chenile.core.model.ChenileConfiguration;
+import org.chenile.core.schema.ChenileJsonSchemaGenerator;
 import org.chenile.core.model.ChenileServiceDefinition;
 import org.chenile.service.registry.model.ChenileRemoteServiceDefinition;
 import org.chenile.service.registry.service.ServiceRegistryService;
@@ -26,6 +27,10 @@ public class RemoteServiceRegistryInitializer implements ApplicationListener<App
     @Autowired
     ChenileConfiguration chenileConfiguration;
 
+    /** Generates the request, response and variant schemas published with each service. */
+    @Autowired
+    ChenileJsonSchemaGenerator schemaGenerator;
+
     @Autowired
     ServiceRegistryService serviceRegistryService;
 
@@ -42,7 +47,7 @@ public class RemoteServiceRegistryInitializer implements ApplicationListener<App
             if (!sd.isRegisterInServiceRegistry()) {
                 continue;
             }
-            serviceRegistryService.save(new ChenileRemoteServiceDefinition(sd));
+            serviceRegistryService.save(new ChenileRemoteServiceDefinition(sd, schemaGenerator));
         }
     }
 

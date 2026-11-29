@@ -1,6 +1,7 @@
 package org.chenile.service.registry.configuration;
 
 import org.chenile.core.model.ChenileConfiguration;
+import org.chenile.core.schema.ChenileJsonSchemaGenerator;
 import org.chenile.core.model.ChenileServiceDefinition;
 import org.chenile.service.registry.cache.ServiceRegistryCache;
 import org.chenile.service.registry.configuration.dao.ServiceRegistryRepository;
@@ -39,6 +40,10 @@ public class ServiceRegistryInitializer implements ApplicationListener<Applicati
     @Autowired
     ChenileConfiguration chenileConfiguration;
 
+    /** Generates the request, response and variant schemas published with each service. */
+    @Autowired
+    ChenileJsonSchemaGenerator schemaGenerator;
+
     @Override
     public void onApplicationEvent(ApplicationReadyEvent event) {
         // retrieve beans from the database and store them in the local cache.
@@ -59,7 +64,7 @@ public class ServiceRegistryInitializer implements ApplicationListener<Applicati
 				logger.info("Skipping remote service registry publication for service {}", sd.getId());
 				continue;
 			}
-            ChenileRemoteServiceDefinition csrd = new ChenileRemoteServiceDefinition(sd);
+            ChenileRemoteServiceDefinition csrd = new ChenileRemoteServiceDefinition(sd, schemaGenerator);
             logger.info("Storing service " + csrd.serviceId + " and version = " + csrd.serviceVersion);
             serviceRegistryService.save(csrd);
         }

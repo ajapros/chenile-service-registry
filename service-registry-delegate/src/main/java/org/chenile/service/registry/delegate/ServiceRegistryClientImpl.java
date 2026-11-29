@@ -1,7 +1,7 @@
 package org.chenile.service.registry.delegate;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import org.chenile.base.response.GenericResponse;
 import org.chenile.service.registry.cache.ServiceRegistryCache;
 import org.chenile.service.registry.model.ChenileRemoteServiceDefinition;
@@ -87,7 +87,7 @@ public class ServiceRegistryClientImpl implements ServiceRegistryService {
                 return null;
             }
 
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             logger.warn("Error serializing service registry payload.", e);
             return null;
         } catch (Exception e) {
