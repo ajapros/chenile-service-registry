@@ -26,6 +26,6 @@ Feature: Tests if a Local Service (such as ServiceRegistry Service) is present
     Then success is true
     And the REST response key "serviceId" is "${serviceId}"
     And the REST response key "serviceVersion" is "${serviceVersion}"
-    And the REST response key "operations[0].outputAsStringReference" is "org.chenile.service.registry.model.ChenileRemoteServiceDefinition"
-    And the REST response key "operations[0].output" is "org.chenile.service.registry.model.ChenileRemoteServiceDefinition"
+    And the REST response key "operations[?(@.name == 'retrieveById')].outputAsStringReference" is "org.chenile.service.registry.model.ChenileRemoteServiceDefinition"
+    And the REST response key "operations[?(@.name == 'retrieveById')].output" is "org.chenile.service.registry.model.ChenileRemoteServiceDefinition"
 
