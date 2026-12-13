@@ -1,6 +1,6 @@
 # ADR 0001: policy metadata travels to the service registry
 
-Status: Proposed (2026-12-01). To be designed and implemented in a separate session.
+Status: Accepted. Decision 1 implemented 2026-12-14 (published as `policies` on services and operations); decisions 2 and 3 still open.
 Repositories: chenile-service-registry (api, service, delegate), chenile-core (chenile-core), chenile-security
 (auth-framework gateway), chenile-proxies, cheniledocs.github.io
 
@@ -103,10 +103,14 @@ limiting example moves to the edge.
    on the client side.
 2. **Rate-limit semantics.** Per operation or per service; per tenant, per user, per client id or global; window
    and burst; shared counters across gateway instances (for example Redis) or per instance.
-3. **Which annotations are published.** All `@ChenileAnnotation` types, or only those that opt in (for example an
+3. **Which annotations are published.** *Resolved for now:* every `@ChenileAnnotation` except `ChenilePolymorph`,
+   which is already published as variants. An opt-in marker can still be added if some annotation must stay local.
+   Original question: All `@ChenileAnnotation` types, or only those that opt in (for example an
    attribute on `@ChenileAnnotation`, or a separate marker). `@ChenilePolymorph` is already published as variants
    and may be excluded.
-4. **Attribute value types.** Enums, classes, nested annotations and arrays in attribute maps need a defined JSON
+4. **Attribute value types.** *Resolved:* strings, numbers and booleans as they are; enums by name; classes by
+   fully qualified name; nested annotations as objects of their attributes; arrays and collections as JSON arrays;
+   keys sorted so the fingerprint is stable (`PolicyAttributes`). Original question: Enums, classes, nested annotations and arrays in attribute maps need a defined JSON
    form.
 5. **Overrides without redeploying.** Whether the registry (or cconfig) can override published values per
    environment or tenant.

@@ -36,7 +36,8 @@ public final class ServiceRegistryFingerprint {
                 nullSafe(service.healthCheckerName),
                 listKey(service.clientInterceptorNames),
                 operationListKey(service.operations),
-                nullSafe(service.schemas));
+                nullSafe(service.schemas),
+                nullSafe(service.policies));
     }
 
     public static boolean semanticallyEquals(ChenileRemoteServiceDefinition first,
@@ -90,7 +91,8 @@ public final class ServiceRegistryFingerprint {
                 nullSafe(operation.contractName),
                 nullSafe(operation.requestSchema),
                 nullSafe(operation.responseSchema),
-                nullSafe(operation.variants));
+                nullSafe(operation.variants),
+                nullSafe(operation.policies));
     }
 
     public static String paramFingerprint(ChenileRemoteParamDefinition param) {

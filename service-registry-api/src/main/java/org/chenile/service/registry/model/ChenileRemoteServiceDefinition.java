@@ -62,6 +62,15 @@ public class ChenileRemoteServiceDefinition extends BaseJpaEntity {
     @Column(name = "shared_schemas", length = 1000000)
     public JsonNode schemas;
 
+    /**
+     * The service's policies: the attribute maps of the {@code @ChenileAnnotation} annotations on its controller,
+     * keyed by the annotation's simple name (ADR 0001). Published so that policies can be enforced or audited
+     * outside the deployable. Null when the service declares none.
+     */
+    @Convert(converter = JsonNodeConverter.class)
+    @Column(name = "policies", length = 1000000)
+    public JsonNode policies;
+
     public ChenileRemoteServiceDefinition() {}
 
     /**
@@ -87,6 +96,7 @@ public class ChenileRemoteServiceDefinition extends BaseJpaEntity {
         this.serviceVersion = serviceDefinition.getVersion();
         this.moduleName = serviceDefinition.getMonolithName();
         this.healthCheckerName = serviceDefinition.getHealthCheckerName();
+        this.policies = new PolicyAttributes().toJson(serviceDefinition.getExtensions());
         List<ChenileRemoteOperationDefinition> ops = new ArrayList<>();
         for (OperationDefinition od : serviceDefinition.getOperations()){
             ChenileRemoteOperationDefinition crod = new ChenileRemoteOperationDefinition(od);

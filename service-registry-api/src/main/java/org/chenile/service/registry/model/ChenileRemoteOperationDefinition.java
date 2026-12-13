@@ -86,6 +86,13 @@ public class ChenileRemoteOperationDefinition extends BaseJpaEntity {
     @Convert(converter = JsonNodeConverter.class)
     @Column(name = "variant_definitions", length = 1000000)
     public JsonNode variants;
+    /**
+     * The operation's policies: the attribute maps of the {@code @ChenileAnnotation} annotations on its method,
+     * keyed by the annotation's simple name (ADR 0001). Null when the operation declares none.
+     */
+    @Convert(converter = JsonNodeConverter.class)
+    @Column(name = "policies", length = 1000000)
+    public JsonNode policies;
 
     public ChenileRemoteOperationDefinition(){}
 
@@ -152,6 +159,7 @@ public class ChenileRemoteOperationDefinition extends BaseJpaEntity {
         if (od.getConsumes() != null)
          this.consumes = od.getConsumes().name();
         this.description = od.getDescription();
+        this.policies = new PolicyAttributes().toJson(od.getExtensions());
         List<ChenileRemoteParamDefinition> params = new ArrayList<>();
         for (ParamDefinition pd : od.getParams()){
             ChenileRemoteParamDefinition crpd = new ChenileRemoteParamDefinition(pd);

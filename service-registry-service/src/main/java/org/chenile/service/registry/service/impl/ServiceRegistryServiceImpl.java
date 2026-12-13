@@ -196,6 +196,7 @@ public class ServiceRegistryServiceImpl implements ServiceRegistryService {
         canonical.clientInterceptorNames = replaceList(canonical.clientInterceptorNames, incoming.clientInterceptorNames);
         canonical.operations = replaceList(canonical.operations, incoming.operations);
         canonical.schemas = incoming.schemas;
+        canonical.policies = incoming.policies;
     }
 
     private <T> List<T> replaceList(List<T> existing, List<T> incoming) {
